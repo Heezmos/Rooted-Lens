@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rooted Lens | Visual Storytelling. Authentic Impact.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--gold:#C9A84C;--gold-light:#E2C77A;--black:#0A0A0A;--black-soft:#111111;--black-mid:#1A1A1A;--charcoal:#2A2A2A;--white:#FAFAF8;--grey:#9A9A9A;--grey-light:#D0D0D0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--black)}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 60px;display:flex;justify-content:space-between;align-items:center;transition:all .4s ease}
+nav.scrolled{background:rgba(10,10,10,.95);backdrop-filter:blur(12px);padding:18px 60px;border-bottom:1px solid rgba(201,168,76,.15)}
+.nl{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;letter-spacing:.08em;color:var(--white);text-decoration:none}
+.nl span{color:var(--gold)}
+.nlinks{display:flex;gap:40px;list-style:none}
+.nlinks a{text-decoration:none;color:var(--grey-light);font-size:12px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;transition:color .3s;position:relative}
+.nlinks a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.nlinks a:hover{color:var(--gold)}.nlinks a:hover::after{transform:scaleX(1)}
+.ncta{border:1px solid var(--gold);color:var(--gold);padding:10px 28px;font-size:11px;font-weight:500;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.ncta:hover{background:var(--gold);color:var(--black)}
+#home{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 40%,rgba(201,168,76,.07) 0%,transparent 70%)}
+.hgrid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,168,76,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(201,168,76,.04) 1px,transparent 1px);background-size:80px 80px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%)}
+.hc{text-align:center;position:relative;z-index:2;max-width:900px;padding:0 40px}
+.hey{font-size:11px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:28px;display:flex;align-items:center;justify-content:center;gap:16px}
+.hey::before,.hey::after{content:'';width:48px;height:1px;background:var(--gold);opacity:.5}
+.ht{font-family:'Cormorant Garamond',serif;font-size:clamp(56px,8vw,108px);font-weight:300;line-height:1;margin-bottom:10px}
+.ht em{font-style:italic;color:var(--gold)}
+.hs{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,3vw,28px);font-weight:300;color:var(--grey);margin-bottom:48px;letter-spacing:.05em}
+.ha{display:flex;gap:20px;justify-content:center;align-items:center}
+.bp{background:var(--gold);color:var(--black);padding:16px 44px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s;display:inline-block}
+.bp:hover{background:var(--gold-light);transform:translateY(-2px)}
+.bgh{color:var(--white);padding:16px 44px;font-size:11px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.2);transition:all .3s;display:inline-block}
+.bgh:hover{border-color:var(--gold);color:var(--gold)}
+.hscr{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--grey);font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+.hsl{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.4}50%{opacity:1}}
+section{padding:120px 60px}
+.slb{font-size:10px;font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.stt{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:300;line-height:1.1;margin-bottom:24px}
+.stt em{font-style:italic;color:var(--gold)}
+.sbd{font-size:15px;line-height:1.8;color:var(--grey);max-width:560px}
+.gl{width:60px;height:1px;background:var(--gold);margin-bottom:40px}
+#about{background:var(--black-soft)}
+.ai{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.avs{position:relative}
+.af{width:100%;aspect-ratio:4/5;background:var(--black-mid);border:1px solid rgba(201,168,76,.15);position:relative;overflow:hidden}
+.afi{position:absolute;inset:20px;background:linear-gradient(135deg,var(--charcoal),var(--black-mid));display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:80px;color:rgba(201,168,76,.12);font-weight:300}
+.acc{position:absolute;bottom:-20px;right:-20px;width:120px;height:120px;border:1px solid var(--gold);opacity:.3}
+.acc2{position:absolute;top:-20px;left:-20px;width:80px;height:80px;border:1px solid var(--gold);opacity:.2}
+.asts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(201,168,76,.1);margin-top:48px;border:1px solid rgba(201,168,76,.1)}
+.stat{background:var(--black-soft);padding:28px 24px;text-align:center}
+.stn{font-family:'Cormorant Garamond',serif;font-size:44px;font-weight:300;color:var(--gold);line-height:1;margin-bottom:6px}
+.stl{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+#services{background:var(--black)}
+.svwi{max-width:1200px;margin:0 auto}
+.svh{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-bottom:80px;align-items:end}
+.svg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(201,168,76,.1)}
+.svc{background:var(--black);padding:52px 40px;transition:background .4s;position:relative;overflow:hidden}
+.svc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:scaleX(0);transition:transform .4s}
+.svc:hover{background:var(--black-soft)}.svc:hover::before{transform:scaleX(1)}
+.sico{font-size:32px;margin-bottom:28px}
+.snum{font-family:'Cormorant Garamond',serif;font-size:13px;color:var(--gold);letter-spacing:.2em;margin-bottom:16px;opacity:.6}
+.snm{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;margin-bottom:16px;line-height:1.2}
+.sds{font-size:13px;line-height:1.8;color:var(--grey)}
+.stgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.tag{font-size:10px;letter-spacing:.1em;padding:5px 12px;border:1px solid rgba(201,168,76,.25);color:var(--gold);text-transform:uppercase}
+#portfolio{background:var(--black-soft)}
+.poi{max-width:1200px;margin:0 auto}
+.poh{margin-bottom:60px}
+.pof{display:flex;gap:32px;margin-bottom:48px;border-bottom:1px solid rgba(255,255,255,.06);padding-bottom:20px}
+.fbt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);background:none;border:none;cursor:pointer;padding-bottom:20px;margin-bottom:-21px;transition:color .3s;position:relative}
+.fbt::after{content:'';position:absolute;bottom:-21px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.fbt.active{color:var(--gold)}.fbt.active::after{transform:scaleX(1)}.fbt:hover{color:var(--gold-light)}
+.pgrd{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:280px 280px;gap:8px}
+.pit{background:var(--charcoal);position:relative;overflow:hidden;cursor:pointer}
+.pit:nth-child(1){grid-column:span 5}.pit:nth-child(2){grid-column:span 7}
+.pit:nth-child(3){grid-column:span 4}.pit:nth-child(4){grid-column:span 4}.pit:nth-child(5){grid-column:span 4}
+.pbg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:transform .6s ease}
+.pit:hover .pbg{transform:scale(1.05)}
+.pov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85),transparent 50%);opacity:0;transition:opacity .4s;display:flex;align-items:flex-end;padding:28px}
+.pit:hover .pov{opacity:1}
+.pin{transform:translateY(10px);transition:transform .4s}.pit:hover .pin{transform:translateY(0)}
+.pct{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.ptc{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400}
+.pb1{background:linear-gradient(135deg,#1a1a1a,#2a2a2a,#1a1412)}
+.pb2{background:linear-gradient(135deg,#0d1a0d,#1a2a1a,#0a0a0a)}
+.pb3{background:linear-gradient(135deg,#1a1200,#2a2000,#1a1000)}
+.pb4{background:linear-gradient(135deg,#0d0d1a,#1a1a2a,#0a0a1a)}
+.pb5{background:linear-gradient(135deg,#1a0d0d,#2a1a1a,#1a0a0a)}
+.pbic{font-size:64px;opacity:.08}
+#why{background:var(--black);padding:120px 60px}
+.wi{max-width:1200px;margin:0 auto}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.wpi{margin-top:60px}
+.pil{display:flex;gap:28px;padding:32px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.pil:first-child{border-top:1px solid rgba(255,255,255,.06)}
+.pnum{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);opacity:.4;min-width:48px;line-height:1}
+.ptl{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;margin-bottom:8px}
+.pds{font-size:13px;line-height:1.8;color:var(--grey)}
+.wqb{background:var(--black-mid);border:1px solid rgba(201,168,76,.15);padding:60px 52px;position:relative}
+.qmk{font-family:'Cormorant Garamond',serif;font-size:120px;font-weight:300;color:var(--gold);opacity:.15;position:absolute;top:10px;left:32px;line-height:1}
+.qtx{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;font-style:italic;line-height:1.5;color:var(--white);margin-bottom:32px;position:relative;z-index:1}
+.qau{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.wvs{background:var(--gold);padding:40px 52px;margin-top:8px}
+.wvs p{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--black);line-height:1.6}
+.wvs strong{font-weight:600;display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+#contact{background:var(--black-soft)}
+.coi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:100px}
+.cod{margin-top:48px}
+.cit{display:flex;gap:20px;padding:24px 0;border-bottom:1px solid rgba(255,255,255,.06);align-items:flex-start}
+.cico{width:40px;height:40px;border:1px solid rgba(201,168,76,.3);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;color:var(--gold)}
+.cil{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.civ{font-size:14px;color:var(--grey-light)}
+.frw{margin-bottom:24px}
+.frw label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.frw input,.frw textarea,.frw select{width:100%;background:var(--black-mid);border:1px solid rgba(201,168,76,.15);color:var(--white);padding:14px 18px;font-family:'Inter',sans-serif;font-size:14px;outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none}
+.frw input:focus,.frw textarea:focus,.frw select:focus{border-color:var(--gold)}
+.frw textarea{resize:vertical;min-height:120px}
+.frw select option{background:var(--black-mid)}
+.fgd{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bsb{background:var(--gold);color:var(--black);border:none;padding:18px 52px;font-family:'Inter',sans-serif;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s;width:100%}
+.bsb:hover{background:var(--gold-light)}
+footer{background:var(--black);border-top:1px solid rgba(201,168,76,.1);padding:60px}
+.fi{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center}
+.flo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;letter-spacing:.08em}
+.flo span{color:var(--gold)}
+.fta{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);margin-top:6px}
+.fli{display:flex;gap:32px}
+.fli a{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--grey);text-decoration:none;transition:color .3s}
+.fli a:hover{color:var(--gold)}
+.fbo{max-width:1200px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.04);display:flex;justify-content:space-between;align-items:center}
+.fcs{font-size:11px;color:var(--grey);opacity:.5}
+@media(max-width:900px){
+nav{padding:20px 24px}nav.scrolled{padding:16px 24px}.nlinks,.ncta{display:none}
+section{padding:80px 24px}.ai,.wg,.coi{grid-template-columns:1fr;gap:48px}
+.avs{display:none}.svh{grid-template-columns:1fr;gap:24px;margin-bottom:40px}
+.svg{grid-template-columns:1fr}.pgrd{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+.pit{grid-column:span 1 !important;height:200px}
+.fi{flex-direction:column;gap:32px;text-align:center}.fbo{flex-direction:column;gap:8px;text-align:center}
+.fgd{grid-template-columns:1fr}.ha{flex-direction:column;gap:12px}footer{padding:48px 24px}
+}
+</style>
+</head>
+<body>
+<nav id="nb">
+  <a href="#home" class="nl">Rooted<span>Lens</span></a>
+  <ul class="nlinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="ncta">Get in Touch</a>
+</nav>
+ 
+<section id="home">
+  <div class="hbg"></div><div class="hgrid"></div>
+  <div class="hc">
+    <div class="hey">West Africa's Premier Creative Studio</div>
+    <h1 class="ht">Visual Stories.<br><em>Authentic</em> Impact.</h1>
+    <p class="hs">Cinematic storytelling rooted in culture,<br>driven by excellence.</p>
+    <div class="ha">
+      <a href="#portfolio" class="bp">View Our Work</a>
+      <a href="#contact" class="bgh">Start a Project</a>
+    </div>
+  </div>
+  <div class="hscr"><div class="hsl"></div>Scroll</div>
+</section>
+ 
+<section id="about">
+  <div class="ai">
+    <div class="avs">
+      <div class="af"><div class="afi">RL</div></div>
+      <div class="acc"></div><div class="acc2"></div>
+    </div>
+    <div>
+      <div class="slb">About Rooted Lens</div><div class="gl"></div>
+      <h2 class="stt">We Shape <em>Narratives</em><br>That Move Audiences</h2>
+      <p class="sbd">Rooted Lens is a creative media studio dedicated to crafting powerful visual stories for brands, businesses, and institutions across Africa. We believe every brand has a story worth telling and we bring those stories to life through cinematic videography, professional photography, and strategic content creation.</p>
+      <p class="sbd" style="margin-top:20px">Our work is grounded in authenticity and driven by excellence. We don't just capture moments — we shape narratives that move audiences.</p>
+      <div class="asts">
+        <div class="stat"><div class="stn">150+</div><div class="stl">Projects Delivered</div></div>
+        <div class="stat"><div class="stn">80+</div><div class="stl">Brands Served</div></div>
+        <div class="stat"><div class="stn">5+</div><div class="stl">Years of Excellence</div></div>
+        <div class="stat"><div class="stn">12+</div><div class="stl">Industries Covered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="services">
+  <div class="svwi">
+    <div class="svh">
+      <div><div class="slb">What We Do</div><div class="gl"></div><h2 class="stt">Our <em>Services</em></h2></div>
+      <p class="sbd">From a single product shoot to a full brand documentary, we bring structure, creativity, and cinematic quality to every engagement.</p>
+    </div>
+    <div class="svg">
+      <div class="svc">
+        <div class="sico">&#127909;</div><div class="snum">01</div><div class="snm">Videography</div>
+        <p class="sds">Cinematic productions that tell your brand story with precision and emotional depth — from concept to final cut.</p>
+        <div class="stgs"><span class="tag">Corporate Films</span><span class="tag">Documentaries</span><span class="tag">Commercials</span><span class="tag">Event Coverage</span><span class="tag">Social Media</span></div>
+      </div>
+      <div class="svc">
+        <div class="sico">&#128247;</div><div class="snum">02</div><div class="snm">Photography</div>
+        <p class="sds">High-end imagery that elevates perception — crafted for brands that understand the power of a compelling visual identity.</p>
+        <div class="stgs"><span class="tag">Corporate Headshots</span><span class="tag">Product Shoots</span><span class="tag">Lifestyle Branding</span><span class="tag">Events</span></div>
+      </div>
+      <div class="svc">
+        <div class="sico">&#128241;</div><div class="snum">03</div><div class="snm">Content Creation</div>
+        <p class="sds">Strategic visual content engineered for digital platforms — purposeful, on-brand, and designed to drive meaningful engagement.</p>
+        <div class="stgs"><span class="tag">Digital Campaigns</span><span class="tag">Social Strategy</span><span class="tag">Brand Growth</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="portfolio">
+  <div class="poi">
+    <div class="poh"><div class="slb">Selected Work</div><div class="gl"></div><h2 class="stt">Our <em>Portfolio</em></h2></div>
+    <div class="pof">
+      <button class="fbt active">All Work</button>
+      <button class="fbt">Video</button>
+      <button class="fbt">Photography</button>
+      <button class="fbt">Content</button>
+    </div>
+    <div class="pgrd">
+      <div class="pit"><div class="pbg pb1"><span class="pbic">&#127916;</span></div><div class="pov"><div class="pin"><div class="pct">Brand Documentary</div><div class="ptc">Heritage Co. — Origin Story</div></div></div></div>
+      <div class="pit"><div class="pbg pb2"><span class="pbic">&#128247;</span></div><div class="pov"><div class="pin"><div class="pct">Corporate Photography</div><div class="ptc">First Bank Executive Portraits</div></div></div></div>
+      <div class="pit"><div class="pbg pb3"><span class="pbic">&#127909;</span></div><div class="pov"><div class="pin"><div class="pct">Commercial</div><div class="ptc">Luxe Skincare Launch</div></div></div></div>
+      <div class="pit"><div class="pbg pb4"><span class="pbic">&#128241;</span></div><div class="pov"><div class="pin"><div class="pct">Social Content</div><div class="ptc">Afric Hotel — Digital Campaign</div></div></div></div>
+      <div class="pit"><div class="pbg pb5"><span class="pbic">&#10024;</span></div><div class="pov"><div class="pin"><div class="pct">Event Coverage</div><div class="ptc">Lagos Fashion Week 2024</div></div></div></div>
+    </div>
+  </div>
+</section>
+ 
+<section id="why">
+  <div class="wi">
+    <div class="slb">Why Rooted Lens</div><div class="gl"></div>
+    <div class="wg">
+      <div>
+        <h2 class="stt">Creativity With<br><em>Purpose</em></h2>
+        <p class="sbd">We combine creative vision with strategic structure — ensuring every project is not only visually stunning but also deeply purposeful.</p>
+        <div class="wpi">
+          <div class="pil"><div class="pnum">01</div><div><div class="ptl">Authentic African Storytelling</div><p class="pds">Rooted in culture, we craft stories that resonate with local audiences while holding global appeal.</p></div></div>
+          <div class="pil"><div class="pnum">02</div><div><div class="ptl">Cinematic Production Quality</div><p class="pds">World-class equipment and an eye for detail that transforms ordinary footage into compelling cinema.</p></div></div>
+          <div class="pil"><div class="pnum">03</div><div><div class="ptl">Professional Workflow &amp; Delivery</div><p class="pds">Clear timelines, transparent communication, and on-time delivery — every single project.</p></div></div>
+          <div class="pil"><div class="pnum">04</div><div><div class="ptl">Strategic Creative Direction</div><p class="pds">Every visual decision is aligned with your brand strategy, ensuring lasting impact beyond the screen.</p></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="wqb">
+          <div class="qmk">"</div>
+          <div class="qtx">Every brand has a story worth telling. We exist to make sure yours is told beautifully.</div>
+          <div class="qau">— Rooted Lens Studio</div>
+        </div>
+        <div class="wvs">
+          <p><strong>Our Vision</strong>To become one of West Africa's leading creative studios — known for visual excellence, cultural depth, and impactful storytelling that transcends borders.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<section id="contact">
+  <div class="coi">
+    <div>
+      <div class="slb">Get in Touch</div><div class="gl"></div>
+      <h2 class="stt">Let's Build<br>Something <em>Great</em></h2>
+      <p class="sbd">Ready to bring your vision to life? Tell us about your project and let's begin crafting a story worth remembering.</p>
+      <div class="cod">
+        <div class="cit"><div class="cico">&#9993;</div><div><div class="cil">Email</div><div class="civ">hello@rootedlens.com</div></div></div>
+        <div class="cit"><div class="cico">&#128222;</div><div><div class="cil">Phone</div><div class="civ">+234 800 000 0000</div></div></div>
+        <div class="cit"><div class="cico">&#128205;</div><div><div class="cil">Location</div><div class="civ">Lagos, Nigeria &middot; West Africa</div></div></div>
+        <div class="cit"><div class="cico">&#9202;</div><div><div class="cil">Response Time</div><div class="civ">Within 24 hours</div></div></div>
+      </div>
+    </div>
+    <div>
+      <div class="fgd">
+        <div class="frw"><label>First Name</label><input type="text" placeholder="Your first name"/></div>
+        <div class="frw"><label>Last Name</label><input type="text" placeholder="Your last name"/></div>
+      </div>
+      <div class="frw"><label>Email Address</label><input type="email" placeholder="hello@yourbrand.com"/></div>
+      <div class="frw"><label>Company / Brand</label><input type="text" placeholder="Your company name"/></div>
+      <div class="frw"><label>Service Needed</label>
+        <select>
+          <option value="" disabled selected>Select a service</option>
+          <option>Videography</option>
+          <option>Photography</option>
+          <option>Content Creation</option>
+          <option>Full Campaign</option>
+          <option>Not Sure — Let's Talk</option>
+        </select>
+      </div>
+      <div class="frw"><label>Tell Us About Your Project</label><textarea placeholder="Briefly describe your project, timeline, or any questions you have..."></textarea></div>
+      <button class="bsb" onclick="handleSubmit(this)">Send Message &#8594;</button>
+    </div>
+  </div>
+</section>
+ 
+<footer>
+  <div class="fi">
+    <div>
+      <div class="flo">Rooted<span>Lens</span></div>
+      <div class="fta">Visual Storytelling. Authentic Impact.</div>
+    </div>
+    <div class="fli">
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <div style="font-size:11px;color:var(--grey);margin-bottom:8px;letter-spacing:.1em;text-transform:uppercase">Follow Us</div>
+      <div style="display:flex;gap:16px">
+        <a href="#" style="color:var(--gold);font-size:11px;letter-spacing:.15em;text-decoration:none;text-transform:uppercase">IG</a>
+        <a href="#" style="color:var(--gold);font-size:11px;letter-spacing:.15em;text-decoration:none;text-transform:uppercase">TW</a>
+        <a href="#" style="color:var(--gold);font-size:11px;letter-spacing:.15em;text-decoration:none;text-transform:uppercase">YT</a>
+        <a href="#" style="color:var(--gold);font-size:11px;letter-spacing:.15em;text-decoration:none;text-transform:uppercase">LI</a>
+      </div>
+    </div>
+  </div>
+  <div class="fbo">
+    <div class="fcs">&copy; 2025 Rooted Lens Studio. All rights reserved.</div>
+    <div class="fcs">Crafted for Visual Excellence &middot; Lagos, Nigeria</div>
+  </div>
+</footer>
+ 
+<script>
+const nb=document.getElementById('nb');
+window.addEventListener('scroll',()=>{ nb.classList.toggle('scrolled',window.scrollY>60) });
+document.querySelectorAll('.fbt').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.fbt').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+  });
+});
+function handleSubmit(b){
+  b.textContent='Message Sent \u2713';
+  b.style.background='#2a2a2a';b.style.color='#C9A84C';b.style.border='1px solid #C9A84C';
+  setTimeout(()=>{b.textContent='Send Message \u2192';b.style.background='';b.style.color='';b.style.border=''},3000);
+}
+const obs=new IntersectionObserver(e=>{
+  e.forEach(x=>{ if(x.isIntersecting){x.target.style.opacity='1';x.target.style.transform='translateY(0)'} });
+},{threshold:0.1});
+document.querySelectorAll('.svc,.pil,.pit,.stat,.cit').forEach(el=>{
+  el.style.opacity='0';el.style.transform='translateY(24px)';
+  el.style.transition='opacity 0.6s ease,transform 0.6s ease';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
